@@ -1,0 +1,28 @@
+<template>
+    <lightning-card title="Weather Details" icon-name="utility:forecast">
+        <div class="slds-m-around_medium">
+            <lightning-input 
+                label="Enter City Name" 
+                value={cityName} 
+                onchange={handleCityChange}>
+            </lightning-input>
+            <lightning-button 
+                label="Get Weather" 
+                onclick={getWeatherData} 
+                class="slds-m-top_small">
+            </lightning-button>
+        </div>
+
+        <template if:true={weatherData}>
+            <div class="slds-m-around_medium">
+                <p><b>City:</b> {weatherData.city}</p>
+                <p><b>Temperature:</b> {weatherData.temperature} °C</p>
+                <p><b>Pressure:</b> {weatherData.pressure} hPa</p>
+                <p><b>Humidity:</b> {weatherData.humidity} %</p>
+                <p><b>Feels Like:</b> {weatherData.feelsLike} °C</p>
+                <p><b>Min Temp:</b> {weatherData.tempMin} °C</p>
+                <p><b>Max Temp:</b> {weatherData.tempMax} °C</p>
+            </div>
+        </template>
+    </lightning-card>
+</template>
